@@ -24,6 +24,12 @@ defmodule Mix.Tasks.MockPve.Gen.FeatureMatrix do
 
   use Mix.Task
 
+  # pve_openapi is a dev-only path dep; suppress undefined-module warnings in test/prod.
+  # Without this, `mix compile --warnings-as-errors` fails wherever the dep is not loaded --
+  # which is CI, where MIX_ENV=test and there is no sibling checkout. The runtime guard below
+  # is what makes the task safe; this only stops the compiler warning about a call it can see.
+  @compile {:no_warn_undefined, [PveOpenapi, PveOpenapi.FeatureMatrix]}
+
   @shortdoc "Generate MockPveApi.FeatureMatrix from pve-openapi feature catalog"
 
   @output_path "lib/mock_pve_api/feature_matrix.ex"
