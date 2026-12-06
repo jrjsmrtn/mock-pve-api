@@ -26,6 +26,9 @@ defmodule Mix.Tasks.MockPve.Gen.EndpointMatrix do
 
   use Mix.Task
 
+  # pve_openapi is a dev-only path dep; suppress undefined-module warnings in test/prod
+  @compile {:no_warn_undefined, [PveOpenapi, PveOpenapi.VersionMatrix]}
+
   @shortdoc "Generate MockPveApi.EndpointMatrix from pve-openapi specs"
 
   @output_path "lib/mock_pve_api/endpoint_matrix.ex"
@@ -39,7 +42,7 @@ defmodule Mix.Tasks.MockPve.Gen.EndpointMatrix do
     unless Code.ensure_loaded?(PveOpenapi.VersionMatrix) do
       Mix.raise("""
       pve-openapi is not available. Ensure:
-        1. {:pve_openapi, github: "jrjsmrtn/pve-openapi"} is in your deps
+        1. {:pve_openapi, path: "../pve-openapi", only: [:dev]} is in your deps
         2. You ran `mix deps.get`
         3. Specs exist: run `make setup` in pve-openapi first
       """)
