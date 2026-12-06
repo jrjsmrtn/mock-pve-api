@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-06
+
+Covers everything since 0.5.0. `v0.5.1` was tagged on `develop` (2026-04-03) and never merged to
+`main`, and this file has no 0.5.0 or 0.5.1 entry; `mix.exs` still read 0.5.0.
+
+### Fixed
+
+- `GET /nodes/{node}/qemu` and `/nodes/{node}/lxc` return PVE API field names (`cpus`, `mem`,
+  `maxmem`, `name`) instead of storage keys, and `/qemu/{vmid}/config` returns PVE config keys
+- HTTP body parameters are normalised to atom keys before merging into stored state, so a record
+  no longer holds both `:status` and `"status"`
+- CI: red on every push since 2026-03-26. `--warnings-as-errors` under `MIX_ENV=test` failed on the
+  dev-only `pve_openapi` dependency, which is absent on the runner; the generator tasks now
+  suppress the compile-time warning they already guard at runtime
+- Pre-push hooks no longer skip whole-project checks when lefthook sees no push files
+
+### Changed
+
+- Dependabot opens update pull requests against `develop` rather than `main`
+- `ezstd` 1.2.5 (dev-only, through `pve_openapi`): 1.2.3 cannot generate its NIF build file on
+  OTP 29, so the pre-commit compile failed on a current local toolchain
+
 ## [0.4.6] - 2025-09-11 (Foundation ADR Sequence & Supply Chain Security)
 
 ### Added
